@@ -1,7 +1,7 @@
-// elipsificar — esconde el error devolviendo "" (Código 04 del material BOGOTA JVM)
+// elipsificar — lanza excepción sin mensaje (Código 01 del material BOGOTA JVM)
 String elipsificar(String texto, int longitud) {
     if (texto == null || texto.isEmpty() || longitud <= 0) {
-        return "";
+        throw new IllegalArgumentException();
     }
     var espacio = texto.indexOf(' ', longitud);
     var indiceCorte = (espacio != -1) ? espacio : texto.length();
