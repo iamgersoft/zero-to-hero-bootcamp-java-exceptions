@@ -1,0 +1,244 @@
+/* Deck — Manejo de Errores Bootcamp */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #1a1a2e;
+  color: #1a1a2e;
+}
+
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: #e76f00;
+  transition: width 0.3s ease;
+  z-index: 100;
+  width: 10%;
+}
+
+#deck {
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  height: 100vh;
+  background: #f8f9fa;
+  padding: 3rem;
+  overflow-y: auto;
+}
+
+.slide.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide-inner {
+  max-width: 960px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #1a1a2e;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: #e76f00;
+  margin-bottom: 1rem;
+}
+
+p, li {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #1a1a2e;
+  margin-bottom: 0.75rem;
+}
+
+ul, ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.4rem;
+  color: #4a5568;
+  margin-bottom: 2rem;
+}
+
+.code-block {
+  background: #282c34;
+  color: #abb2bf;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 0.95rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.code-block .keyword { color: #c678dd; }
+.code-block .type { color: #e5c07b; }
+.code-block .string { color: #98c379; }
+.code-block .comment { color: #5c6370; font-style: italic; }
+.code-block .error { color: #e06c75; }
+
+.callout {
+  border-left: 4px solid #e76f00;
+  background: #fff3e6;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.callout p {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+}
+
+.demo-hint {
+  background: #fffbea;
+  border: 1px solid #f0c040;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.demo-hint strong {
+  color: #e76f00;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.compare-card {
+  background: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.compare-card h3 {
+  color: #e76f00;
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+
+.compare-card.bad h3 { color: #c0392b; }
+.compare-card.good h3 { color: #27ae60; }
+
+.flow-diagram {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 1rem;
+  background: white;
+  border: 1px solid #dee2e6;
+  padding: 1.5rem;
+  border-radius: 8px;
+  line-height: 2;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.flow-diagram .fail {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.flow-diagram .ok {
+  color: #27ae60;
+}
+
+.goals-list li {
+  margin-bottom: 0.5rem;
+}
+
+#nav-footer {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 10;
+}
+
+#nav-footer button {
+  background: #e76f00;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#nav-footer button:hover {
+  background: #c45a00;
+}
+
+#nav-footer button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.title-slide h1 {
+  font-size: 2.8rem;
+}
+
+.title-slide .subtitle {
+  font-size: 1.6rem;
+}
+
+.badge {
+  display: inline-block;
+  background: #e76f00;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.summary-list li {
+  margin-bottom: 0.5rem;
+}
+
+#slide-counter {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 2rem;
+  font-size: 0.9rem;
+  color: #4a5568;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+  h1 { font-size: 1.6rem; }
+  .slide { padding: 1.5rem; }
+}

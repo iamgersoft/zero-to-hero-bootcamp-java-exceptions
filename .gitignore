@@ -1,0 +1,22 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Deck generated artifacts
+output/
+outputs/
+generated/
+generated_slides/
+
+# Python venv for vendored presentation_skill dev
+vendor/presentation_skill/.venv/
+vendor/presentation_skill/.pytest_cache/
+
+# Java / IDE
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/

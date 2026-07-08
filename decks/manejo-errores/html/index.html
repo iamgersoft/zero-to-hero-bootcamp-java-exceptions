@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manejo de Errores — Bootcamp Java</title>
+  <link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide active title-slide">
+      <div class="slide-inner">
+        <span class="badge">Bootcamp Java</span>
+        <h1>Manejo de errores: validación de parámetros</h1>
+        <p class="subtitle">Cómo detectar y comunicar errores en nuestro código</p>
+        <ul class="summary-list">
+          <li>¿Qué hacer cuando un parámetro no es válido?</li>
+          <li>Por qué no esconder el error</li>
+          <li>Mensajes claros y librería de validaciones</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>¿Qué pasa con parámetros inválidos?</h1>
+        <p>La función <code>elipsificar</code> acorta un texto y agrega puntos suspensivos:</p>
+        <pre class="code-block"><span class="type">String</span> <span class="keyword">elipsificar</span>(<span class="type">String</span> texto, <span class="type">int</span> longitud) {
+    <span class="comment">// acorta en el primer espacio después de longitud</span>
+    <span class="comment">// retorna "texto…" si se cortó, o el texto completo</span>
+}</pre>
+        <div class="demo-hint">
+          <strong>Demo:</strong> <code>elipsificar("Hola mundo desde Java", 5)</code> → <code>"Hola…"</code>
+        </div>
+        <p>¿Qué sucede si <code>texto</code> es <code>null</code>, está vacío, o <code>longitud</code> es negativa?</p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>Tres metas de una buena estrategia</h1>
+        <ol class="goals-list">
+          <li><strong>Hacer errores imposibles</strong> — tipos que protejan sus invariantes</li>
+          <li><strong>Circunnavegar solo cuando tiene sentido</strong> — no ocultar fallos graves</li>
+          <li><strong>Detectar y diagnosticar rápido</strong> — si ocurre un error, que sea obvio</li>
+        </ol>
+        <div class="callout">
+          <p>El peligro: al evitar un error (punto 2) podemos ocultar uno que debemos corregir (punto 3).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>Peligro: esconder el error</h1>
+        <div class="compare-grid">
+          <div class="compare-card bad">
+            <h3>Devolver ""</h3>
+            <pre class="code-block"><span class="keyword">if</span> (texto == <span class="keyword">null</span> || ...) {
+    <span class="keyword">return</span> <span class="string">""</span>;
+}</pre>
+            <p>El programa sigue. Nadie nota el bug. El error aparece tarde — o nunca.</p>
+          </div>
+          <div class="compare-card">
+            <h3>Preguntas clave</h3>
+            <ul>
+              <li>¿Por qué el texto podría ser <code>null</code>?</li>
+              <li>¿Por qué podría venir vacío?</li>
+              <li>¿Por qué la longitud sería ≤ 0?</li>
+            </ul>
+            <p>Sin buena respuesta → es un error de código.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>Lanzar excepción = fallo ruidoso</h1>
+        <div class="flow-diagram">
+          <div><span class="ok">validar ✓</span> → <span class="ok">procesar ✓</span> → <span class="ok">retornar ✓</span></div>
+          <div style="margin: 1rem 0; color: #4a5568;">— o —</div>
+          <div><span class="ok">validar ✗</span> → <span class="fail">throw IllegalArgumentException</span> → <span style="color:#999">programa se detiene</span></div>
+        </div>
+        <pre class="code-block"><span class="keyword">if</span> (texto == <span class="keyword">null</span> || texto.isEmpty() || longitud &lt;= <span class="string">0</span>) {
+    <span class="keyword">throw new</span> <span class="type">IllegalArgumentException</span>();
+}</pre>
+        <p>El programa <strong>se detiene de inmediato</strong>. Difícil de ignorar. El desarrollador puede investigar.</p>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>El stack trace en desarrollo</h1>
+        <p>JShell muestra el <strong>stack trace</strong> cuando ocurre una excepción:</p>
+        <pre class="code-block"><span class="error">java.lang.IllegalArgumentException</span>
+    at elipsificar(#id)
+    at (#id)</pre>
+        <div class="callout">
+          <p><strong>En desarrollo / QA:</strong> el stack trace es útil — indica dónde falló.</p>
+          <p><strong>En producción:</strong> la última capa del software oculta el stack trace al usuario final y lo registra para monitoreo.</p>
+        </div>
+        <p>No confundir «el usuario no debe ver un stack trace» con «nunca lanzar excepciones».</p>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>La solución real es arreglar el código</h1>
+        <p>Un parámetro inválido es un <strong>error de programación</strong>. La solución no es silenciarlo — es corregir el código que pasó el valor incorrecto.</p>
+        <ul>
+          <li>Validar en el <strong>caller</strong> antes de llamar al método</li>
+          <li>Investigar por qué la variable llegó con un valor inválido</li>
+          <li>Pruebas y QA deben encontrar estos errores antes del usuario</li>
+        </ul>
+        <div class="callout">
+          <p>El stack trace ruidoso ayuda al desarrollador y al equipo de QA a encontrar la raíz del problema.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>Mensajes de error útiles</h1>
+        <p>Una excepción es tan útil como su mensaje. Dos reglas:</p>
+        <ol>
+          <li><strong>Un mensaje por condición</strong> — no mezclar «es null o está vacío»</li>
+          <li><strong>Incluir el valor actual</strong> — «longitud debe ser positiva. Actual es -1»</li>
+        </ol>
+        <pre class="code-block"><span class="keyword">if</span> (longitud &lt;= <span class="string">0</span>) {
+    <span class="keyword">throw new</span> <span class="type">IllegalArgumentException</span>(
+        <span class="string">"El parámetro longitud debe ser positivo. Actual es "</span> + longitud);
+}</pre>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>Librería de validaciones</h1>
+        <p>Muchas validaciones hacen el código denso. Una clase helper lo simplifica:</p>
+        <pre class="code-block"><span class="type">Objects</span>.requireNonNull(texto, <span class="string">"El texto no puede ser null"</span>);
+<span class="type">Validaciones</span>.requiereNoSerVacio(texto, <span class="string">"El texto no puede estar vacío"</span>);
+<span class="type">Validaciones</span>.requiereSerPositivo(longitud,
+    <span class="string">"La longitud debe ser positiva. Valor actual es "</span> + longitud);</pre>
+        <p>Cada función valida <strong>una sola propiedad</strong> y lanza con el mensaje contextual.</p>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <h1>Resumen y buenas prácticas</h1>
+        <ul class="summary-list">
+          <li><strong>No escondas errores</strong> con valores por defecto silenciosos</li>
+          <li><strong>Lanza excepciones</strong> para parámetros inválidos — falla ruidoso en desarrollo</li>
+          <li><strong>Mensajes claros</strong>: uno por condición, con valor actual</li>
+          <li><strong>Organiza</strong> validaciones en una clase reutilizable</li>
+          <li><strong>Arregla el código</strong> — la validación señala el bug, no lo soluciona</li>
+        </ul>
+        <div class="demo-hint">
+          <strong>Práctica:</strong> ejecutar las demos en JShell con cada branch de la sesión.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="slide-counter">1 / 10</div>
+
+  <div id="nav-footer">
+    <button id="btn-prev" disabled>Anterior</button>
+    <button id="btn-next">Siguiente</button>
+  </div>
+
+  <script src="js/deck.js"></script>
+</body>
+</html>
