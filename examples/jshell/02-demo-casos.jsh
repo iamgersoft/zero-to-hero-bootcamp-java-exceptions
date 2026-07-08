@@ -3,7 +3,7 @@
 //
 // Luego invocar cada línea en JShell:
 //
-//   elipsificar("Hola mundo desde Java", 5)   // caso feliz
+//   elipsificar("Hola mundo desde Java", 5)   // caso feliz → "Hola mundo…"
 //   elipsificar(null, 10)                      // texto null
 //   elipsificar("", 10)                        // texto vacío
 //   elipsificar("Hola", -1)                    // longitud inválida
