@@ -17,7 +17,7 @@
 
 | Branch | Comando | Resultado esperado |
 |--------|---------|-------------------|
-| `session/00-baseline` | `elipsificar("Hola mundo", 5)` | `"Hola…"` |
+| `session/00-baseline` | `elipsificar("Hola mundo desde Java", 5)` | `"Hola mundo…"` |
 | `session/00-baseline` | `elipsificar(null, 10)` | `NullPointerException` |
 | `session/01-esconde-error` | `elipsificar(null, 10)` | `""` |
 | `session/02-stacktrace` | `elipsificar(null, 10)` | `IllegalArgumentException` (sin mensaje) |
@@ -38,5 +38,9 @@
 
 ## Verificado
 
-Fecha: _pendiente_
-Por: _agente de implementación_
+Fecha: 2026-07-07
+Por: implementación automatizada
+
+- [x] Slides HTML: 10 slides, navegación funcional
+- [x] JShell: calentamiento carga; demos por branch verificados
+- [x] Branches: session/00-baseline … session/04-validaciones + main
